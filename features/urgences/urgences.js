@@ -426,7 +426,7 @@
       id: 'perte-connaissance',
       titre: 'Perte de connaissance — position latérale de sécurité',
       quand: 'La personne ne répond pas mais respire normalement.',
-      danger: 'Ne donnez jamais à boire ni de médicament à une personne inconsciente. En cas de chute ou d’accident, ne moviez pas la tête et le cou sauf danger immédiat.',
+      danger: 'Ne donnez jamais à boire ni de médicament à une personne inconsciente. En cas de chute ou d’accident, ne bougez pas la tête et le cou sauf danger immédiat.',
       alerte: 'Une personne inconsciente qui respire peut vomir : la PLS maintient ses voies respiratoires dégagées.',
       etapes: [
         'Vérifiez la conscience : parlez-lui, tapotez ses épaules. Faites alerter le 15, le 18 ou le 112.',
