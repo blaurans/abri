@@ -1,1 +1,127 @@
-/* Abri — styles de la vue Radio (volet « Radio & signaux »). */
+/* ==========================================================================
+   Abri — styles de la vue Radio & signaux (volet « Radio & signaux »).
+   Préfixe .radio- ; couleurs uniquement via les variables de tokens.css,
+   pour rester lisible en thème sombre et clair. Mobile d'abord (390 px).
+   ========================================================================== */
+
+/* ---------- Cartes ---------- */
+
+.radio-carte + .radio-carte {
+  margin-top: 1.2rem;
+}
+
+/* ---------- Bloc Morse ---------- */
+
+.radio-champ-texte {
+  width: 100%;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.radio-sortie {
+  display: block;
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-height: 2.6rem;
+}
+
+.radio-sortie.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.radio-vide {
+  font-style: italic;
+}
+
+/* Zone de lecture : le pulse s'allume pendant les points et les traits. */
+.radio-lecture {
+  height: 10px;
+  margin-top: 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  position: relative;
+  overflow: hidden;
+}
+
+.radio-lecture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 80ms linear;
+}
+
+.radio-lecture.radio-pulse-on::after {
+  opacity: 1;
+}
+
+/* ---------- Tableau OTAN : deux colonnes compactes ---------- */
+
+.radio-carte table td:first-child {
+  width: 4.5rem;
+}
+
+/* ---------- Tableau des fréquences ---------- */
+
+.radio-bande {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Signaux de détresse ---------- */
+
+.radio-signal {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+}
+
+.radio-signal + .radio-signal {
+  margin-top: 0.7rem;
+}
+
+.radio-signal .card-title {
+  margin-bottom: 0.25rem;
+}
+
+.radio-signal p {
+  margin: 0.2rem 0;
+}
+
+/* ---------- Impression ---------- */
+
+@media print {
+  .radio-lecture {
+    display: none;
+  }
+
+  .radio-carte {
+    break-inside: avoid-page;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 480px) {
+  .radio-sortie {
+    font-size: 0.95rem;
+  }
+
+  .radio-carte table {
+    font-size: 0.9rem;
+  }
+}
