@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Abri — impression
+   Impression propre de la vue courante : fiches, plan familial, checklists,
+   inventaire. Les éléments de navigation et d'action sont masqués.
+   ========================================================================== */
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-soft: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f1e8;
+    --surface-3: #e9e4d6;
+    --line: #b9b3a4;
+    --line-strong: #8a8475;
+    --text: #111111;
+    --text-soft: #222222;
+    --muted: #444444;
+    --faint: #555555;
+    --accent: #7a4a00;
+    --accent-ink: #ffffff;
+    --accent-soft: #f6ecd8;
+    --accent-line: #c9a15a;
+    --ok: #2f5d12;
+    --ok-soft: #edf5e4;
+    --danger: #8f2414;
+    --danger-soft: #fbeae6;
+    --info: #16566a;
+    --info-soft: #e6f2f6;
+    --warn: #7a4a00;
+    --warn-soft: #fbf1de;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  body {
+    background-image: none !important;
+  }
+
+  .topbar,
+  .sidenav,
+  .nav-scrim,
+  .footer,
+  .no-print,
+  .search-layer,
+  .toast {
+    display: none !important;
+  }
+
+  .shell {
+    display: block;
+    min-height: 0;
+  }
+
+  .view {
+    max-width: none;
+    padding: 0;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .print-header {
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #999999;
+    color: #444444;
+    font-size: 8.5pt;
+  }
+
+  a {
+    color: #111111;
+    text-decoration: none;
+  }
+
+  .card,
+  .callout,
+  .hero,
+  .table-wrap,
+  .check-item {
+    break-inside: avoid;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .hero::before,
+  .hero::after {
+    display: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .btn,
+  .icon-btn,
+  .chip,
+  .chips {
+    display: none !important;
+  }
+
+  table {
+    font-size: 9.5pt;
+  }
+
+  th {
+    background: #f0ede4 !important;
+    color: #222222 !important;
+  }
+}

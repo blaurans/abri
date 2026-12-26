@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Abri">
+  <rect width="512" height="512" fill="#0e110d"/>
+  <g transform="translate(256 256) scale(0.82) translate(-256 -256)">
+    <circle cx="256" cy="256" r="204" fill="none" stroke="#2f382a" stroke-width="10"/>
+    <path d="M126 316 256 140l130 176" fill="none" stroke="#f2a93b" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M180 318v78h152v-78" fill="none" stroke="#f0ebdc" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="256" cy="270" r="22" fill="#f2a93b"/>
+  </g>
+</svg>

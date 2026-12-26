@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Abri — compagnon hors-ligne</title>
+  <meta name="description" content="Abri : fiches pratiques et outils de survie qui fonctionnent sans internet. Tout reste sur votre appareil.">
+  <meta name="theme-color" content="#0e110d">
+  <meta name="color-scheme" content="dark light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Abri">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <script>
+    /* Applique le thème enregistré avant le premier rendu (évite tout clignotement). */
+    (function () {
+      try {
+        var pref = JSON.parse(localStorage.getItem('abri:settings.theme') || '"dark"');
+        if (pref === 'auto') pref = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', pref === 'light' ? 'light' : 'dark');
+      } catch (e) { /* stockage indisponible : thème sombre par défaut */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/print.css">
+  <link rel="stylesheet" href="features/guides/guides.css">
+  <link rel="stylesheet" href="features/eau/eau.css">
+  <link rel="stylesheet" href="features/rations/rations.css">
+  <link rel="stylesheet" href="features/energie/energie.css">
+  <link rel="stylesheet" href="features/urgences/urgences.css">
+  <link rel="stylesheet" href="features/plan/plan.css">
+  <link rel="stylesheet" href="features/stock/stock.css">
+  <link rel="stylesheet" href="features/radio/radio.css">
+  <link rel="stylesheet" href="features/reglages/reglages.css">
+</head>
+<body>
+  <button class="skip-link" type="button">Aller au contenu</button>
+
+  <header class="topbar">
+    <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#/" aria-label="Abri — accueil">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 512 512" width="36" height="36">
+          <rect width="512" height="512" rx="112" fill="#1a2018"/>
+          <circle cx="256" cy="256" r="198" fill="none" stroke="#2f382a" stroke-width="12"/>
+          <path d="M126 316 256 140l130 176" fill="none" stroke="#f2a93b" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M180 318v78h152v-78" fill="none" stroke="#f0ebdc" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="256" cy="270" r="22" fill="#f2a93b"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Abri</span>
+        <span class="brand-tag">hors-ligne</span>
+      </span>
+    </a>
+
+    <button class="search-trigger" id="search-open" type="button" aria-label="Rechercher dans Abri" aria-haspopup="dialog">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <span>Rechercher une fiche, un outil…</span>
+      <kbd>/</kbd>
+    </button>
+
+    <div class="topbar-actions">
+      <span class="pill" id="offline-pill" title="État du fonctionnement hors-ligne"><span class="dot"></span><span class="pill-label">Local</span></span>
+      <button class="btn btn-small btn-ghost" id="install-btn" type="button" hidden>Installer</button>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Changer de thème" title="Thème clair / sombre"></button>
+    </div>
+  </header>
+
+  <div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
+
+  <div class="shell">
+    <nav class="sidenav" id="nav" aria-label="Navigation principale"></nav>
+    <div class="main-col">
+      <main id="vue" class="view" tabindex="-1"></main>
+      <footer class="footer">Abri · fonctionne sans réseau · vos données restent sur cet appareil</footer>
+    </div>
+  </div>
+
+  <div id="search-layer" class="search-layer" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Rechercher dans Abri">
+      <div class="search-bar">
+        <span class="search-ico" id="search-ico" aria-hidden="true"></span>
+        <input id="search-input" type="search" placeholder="Rechercher une fiche, un outil…" autocomplete="off" spellcheck="false" aria-label="Rechercher" aria-controls="search-results">
+        <button type="button" class="icon-btn" id="search-close" aria-label="Fermer la recherche"></button>
+      </div>
+      <div id="search-hint" class="search-hint"></div>
+      <ul id="search-results" class="search-results" aria-label="Résultats"></ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="max-width:640px;margin:2rem auto;padding:1rem 1.25rem;border:1px solid #8a6a2a;border-radius:12px;background:#1b1d16;color:#f0ebdc;font-family:system-ui,sans-serif">
+      <strong>JavaScript est nécessaire.</strong> Abri fonctionne entièrement sur votre appareil, sans réseau, mais son interface a besoin de JavaScript pour s’afficher. Activez-le pour ce fichier ou ce site local.
+    </div>
+  </noscript>
+
+  <!-- Noyau -->
+  <script defer src="js/core.js"></script>
+  <script defer src="js/ui.js"></script>
+
+  <!-- Fiches savoir -->
+  <script defer src="features/guides/data-vital.js"></script>
+  <script defer src="features/guides/data-contexte.js"></script>
+  <script defer src="features/guides/guides.js"></script>
+
+  <!-- Outils -->
+  <script defer src="features/eau/eau-calc.js"></script>
+  <script defer src="features/eau/eau.js"></script>
+  <script defer src="features/rations/rations-calc.js"></script>
+  <script defer src="features/rations/rations.js"></script>
+  <script defer src="features/energie/energie-calc.js"></script>
+  <script defer src="features/energie/energie.js"></script>
+  <script defer src="features/urgences/urgences.js"></script>
+
+  <!-- Organisation -->
+  <script defer src="features/plan/plan.js"></script>
+  <script defer src="features/stock/stock-calc.js"></script>
+  <script defer src="features/stock/stock.js"></script>
+  <script defer src="features/radio/morse.js"></script>
+  <script defer src="features/radio/radio.js"></script>
+
+  <!-- Application -->
+  <script defer src="features/reglages/reglages.js"></script>
+
+  <!-- Accueil & démarrage (toujours en dernier) -->
+  <script defer src="js/home.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

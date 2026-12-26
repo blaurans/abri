@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Abri — jetons de design
+   Thème sombre par défaut (économie d'énergie, lisibilité de nuit), thème clair
+   « papier » disponible via [data-theme="light"]. Aucune ressource externe.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Surfaces */
+  --bg: #0e110d;
+  --bg-soft: #131711;
+  --surface: #181d16;
+  --surface-2: #20261d;
+  --surface-3: #293124;
+  --line: #2f382a;
+  --line-strong: #46533f;
+
+  /* Texte */
+  --text: #f0ebdc;
+  --text-soft: #cfccbb;
+  --muted: #9da592;
+  --faint: #7a8471;
+
+  /* Accent */
+  --accent: #f2a93b;
+  --accent-hover: #ffbb54;
+  --accent-ink: #1d1404;
+  --accent-soft: rgba(242, 169, 59, 0.13);
+  --accent-line: rgba(242, 169, 59, 0.38);
+
+  /* Sémantique */
+  --ok: #a3cc74;
+  --ok-soft: rgba(163, 204, 116, 0.13);
+  --danger: #f07a64;
+  --danger-soft: rgba(240, 122, 100, 0.13);
+  --info: #82c2d6;
+  --info-soft: rgba(130, 194, 214, 0.12);
+  --warn: #f2a93b;
+  --warn-soft: rgba(242, 169, 59, 0.13);
+
+  /* Formes */
+  --radius-xs: 6px;
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+  --radius-full: 999px;
+
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-m: 0 14px 34px rgba(0, 0, 0, 0.32);
+  --ring: 0 0 0 3px rgba(242, 169, 59, 0.35);
+
+  /* Mise en page */
+  --sidebar-w: 238px;
+  --topbar-h: 62px;
+  --content-max: 1160px;
+  --measure: 70ch;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f3eee0;
+  --bg-soft: #eae3d0;
+  --surface: #fbf8ef;
+  --surface-2: #f2ecdc;
+  --surface-3: #e7dfca;
+  --line: #d9d0b8;
+  --line-strong: #b6ab8d;
+
+  --text: #1c2118;
+  --text-soft: #3a4133;
+  --muted: #5f6654;
+  --faint: #858b79;
+
+  --accent: #b3650a;
+  --accent-hover: #955205;
+  --accent-ink: #fff8ea;
+  --accent-soft: rgba(179, 101, 10, 0.1);
+  --accent-line: rgba(179, 101, 10, 0.35);
+
+  --ok: #4c7a1c;
+  --ok-soft: rgba(76, 122, 28, 0.12);
+  --danger: #b23a26;
+  --danger-soft: rgba(178, 58, 38, 0.1);
+  --info: #1f6c82;
+  --info-soft: rgba(31, 108, 130, 0.1);
+  --warn: #96570a;
+  --warn-soft: rgba(150, 87, 10, 0.1);
+
+  --shadow-m: 0 14px 34px rgba(60, 50, 20, 0.16);
+  --ring: 0 0 0 3px rgba(179, 101, 10, 0.3);
+}
