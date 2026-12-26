@@ -1,0 +1,14 @@
+name: abri
+
+services:
+  abri:
+    build: .
+    image: abri:latest
+    container_name: abri
+    restart: unless-stopped
+    networks:
+      - traefik
+
+networks:
+  traefik:
+    external: true
