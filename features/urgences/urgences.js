@@ -158,6 +158,29 @@
   }
 
   /**
+   * Compteur de compressions : le bpm donne directement le rythme des
+   * compressions (110/min = 110 compressions/min), donc chaque temps du
+   * métronome compte pour une compression. Les bips grave/aigu ne sont
+   * qu'un accent rythmique.
+   */
+  function createurCompteur() {
+    let total = 0;
+    return {
+      incrementer: function () { total += 1; return total; },
+      reinitialiser: function () { total = 0; },
+      valeur: function () { return total; }
+    };
+  }
+
+  /** Libellé du compteur de compressions (zéro, une, plusieurs). */
+  function libelleCompressions(n) {
+    const total = Math.max(0, Math.floor(Number(n) || 0));
+    return total === 0
+      ? 'Aucune compression'
+      : total + ' compression' + (total > 1 ? 's' : '') + ' au compteur';
+  }
+
+  /**
    * Crée un ordonnanceur de temps : tick() renvoie true une fois sur
    * `subdivision` temps (le temps fort, marqué par le bip aigu), false sinon.
    */
@@ -592,16 +615,30 @@
         ));
       });
 
-      zoneLignes.appendChild(ui.h('button', {
+      const boutonAjout = ui.h('button', {
         type: 'button', class: 'btn btn-ghost btn-small mt-1',
         onClick: function () {
-          if (etat.numeros.length >= 8) return;
+          if (etat.numeros.length >= 8) {
+            ui.toast('Huit numéros au maximum.');
+            return;
+          }
           etat.numeros.push({ label: '', numero: '' });
           etat.presetId = 'perso';
           sauvierEtatNumeros(etat);
           rendre();
         }
-      }, ui.h('span', { html: ui.icon('plus', 15) }), ui.h('span', { text: 'Ajouter un numéro' })));
+      }, ui.h('span', { html: ui.icon('plus', 15) }), ui.h('span', { text: 'Ajouter un numéro' }));
+
+      if (etat.numeros.length >= 8) {
+        boutonAjout.disabled = true;
+        boutonAjout.setAttribute('aria-disabled', 'true');
+        boutonAjout.title = 'Limite atteinte : huit numéros au maximum.';
+        zoneLignes.appendChild(ui.h('p', {
+          class: 'small muted mt-1',
+          text: 'Limite atteinte : huit numéros au maximum. Supprimez un numéro pour en ajouter un autre.'
+        }));
+      }
+      zoneLignes.appendChild(boutonAjout);
 
       majErreur();
     }
@@ -687,13 +724,14 @@
     const etatTexte = ui.h('div', { class: 'urgences-metro-etat', role: 'status', 'aria-live': 'polite' });
     const compteur = ui.h('div', { class: 'urgences-compteur small muted', text: 'Aucune compression' });
 
-    let totalCompressions = 0;
+    /* Le bpm est directement le rythme des compressions (110/min = 110
+       compressions/min) : chaque temps du métronome compte pour une
+       compression ; les bips grave/aigu restent purement rythmiques. */
+    const comptage = createurCompteur();
     let running = false;
 
     function majCompteur() {
-      compteur.textContent = totalCompressions === 0
-        ? 'Aucune compression'
-        : totalCompressions + ' compression' + (totalCompressions > 1 ? 's' : '') + ' au compteur';
+      compteur.textContent = libelleCompressions(comptage.valeur());
     }
 
     function creerAvec(bpm) {
@@ -702,14 +740,12 @@
         subdivision: 2,
         volume: Number(zones.volume.value) / 100,
         muet: !zones.son.checked,
-        onBeat: function (info) {
+        onBeat: function () {
           pulse.classList.remove('is-active');
           void pulse.offsetWidth; // relance l'animation CSS
           pulse.classList.add('is-active');
-          if (info.fort) {
-            totalCompressions += 1;
-            majCompteur();
-          }
+          comptage.incrementer();
+          majCompteur();
         }
       });
     }
@@ -742,8 +778,9 @@
     zones.btn.addEventListener('click', function () {
       if (!running) {
         running = true;
-        totalCompressions = 0;
+        comptage.reinitialiser();
         majCompteur();
+        metro.detruire(); // ferme un contexte audio éventuel restant
         metro = creerAvec(bpmChoisi());
         const audible = metro.demarrer();
         zones.btn.textContent = 'Arrêter';
@@ -753,10 +790,12 @@
           : 'En marche (mode visuel seul, aucun son disponible) — ' + metro.bpm + '/min.';
       } else {
         running = false;
-        metro.arreter();
+        /* detruire(), pas seulement arreter() : ferme le contexte audio pour
+           qu'aucun ne subsiste après plusieurs cycles démarrer/arrêter. */
+        metro.detruire();
         zones.btn.textContent = 'Démarrer';
         zones.btn.setAttribute('aria-label', 'Démarrer le métronome');
-        etatTexte.textContent = 'Arrêté après ' + totalCompressions + ' compression' + (totalCompressions > 1 ? 's' : '') + '.';
+        etatTexte.textContent = 'Arrêté après ' + libelleCompressions(comptage.valeur()).replace(' au compteur', '') + '.';
       }
     });
 
@@ -961,6 +1000,8 @@
     FREQUENCE_TEMPS_FORT: FREQUENCE_TEMPS_FORT,
     FREQUENCE_TEMPS_FAIBLE: FREQUENCE_TEMPS_FAIBLE,
     intervalleCpr: intervalleCpr,
+    createurCompteur: createurCompteur,
+    libelleCompressions: libelleCompressions,
     createurOrdonnanceur: createurOrdonnanceur,
     createurMetronome: createurMetronome,
     creerMetronomeAudio: creerMetronomeAudio,

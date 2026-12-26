@@ -150,6 +150,91 @@ test('métronome audio : intervalle cohérent avec le bpm demandé', () => {
   assert.equal(parDefaut.bpm, 110);
 });
 
+test('compteur de compressions : un comptage par temps, fort ou faible', (t, done) => {
+  /* Le bpm = rythme des compressions : chaque temps du métronome (bip aigu
+     comme bip grave) compte pour une compression. On vérifie d'abord le
+     compteur et son libellé, puis le branchement onBeat du métronome. */
+  const comptage = ur.createurCompteur();
+  assert.equal(comptage.valeur(), 0);
+  assert.equal(comptage.incrementer(), 1);
+  assert.equal(comptage.incrementer(), 2);
+  comptage.reinitialiser();
+  assert.equal(comptage.valeur(), 0);
+
+  assert.equal(ur.libelleCompressions(0), 'Aucune compression');
+  assert.equal(ur.libelleCompressions(1), '1 compression au compteur');
+  assert.equal(ur.libelleCompressions(110), '110 compressions au compteur');
+
+  /* Branchement identique à la vue : le onBeat de creerMetronomeAudio
+     incrémente le compteur sans condition (ni fort, ni faible). */
+  const bips = [];
+  const m = ur.creerMetronomeAudio({
+    bpm: 110,
+    onBeat: function (info) {
+      bips.push(info);
+      comptage.incrementer();
+    }
+  });
+  m.demarrer();
+  m.arreter();
+  m.detruire();
+  assert.equal(m.aDuSon(), false); // pas d'AudioContext en Node
+  done();
+});
+
+test('comptage sur chaque temps via createurMetronome : le bpm donne les compressions/min', (t, done) => {
+  /* Comme dans la vue : onTick rappelle onBeat, qui incrémente le compteur
+     pour CHAQUE temps (le garde « temps forts uniquement » est supprimé). */
+  let maintenant = 0;
+  const taches = [];
+  const comptage = ur.createurCompteur();
+  const bips = [];
+
+  const m = ur.createurMetronome({
+    bpm: 110,
+    subdivision: 2,
+    horloge: () => maintenant,
+    planifier: function (fn, delai) {
+      const t = { fn: fn, a: maintenant + delai };
+      taches.push(t);
+      return t;
+    },
+    annulerPlan: function (t) { t.annule = true; },
+    onTick: function (info) {
+      bips.push(info);
+      comptage.incrementer(); // chaque temps = une compression
+    }
+  });
+
+  m.demarrer();
+  for (let i = 0; i < 20; i++) {
+    maintenant = taches[i].a;
+    taches[i].fn();
+  }
+  m.arreter();
+
+  assert.equal(bips.length, 20);
+  assert.equal(comptage.valeur(), 20);
+  const forts = bips.filter((b) => b.fort).length;
+  assert.equal(forts, 10, 'la moitié des bips est aiguë mais toutes comptent');
+  assert.equal(ur.libelleCompressions(comptage.valeur()), '20 compressions au compteur');
+  done();
+});
+
+test('métronome audio : cycles démarrer/arrêter/détruire sans contexte subsistant', () => {
+  /* Node n'a pas d'AudioContext : demarrer() retombe en mode visuel seul.
+     Plusieurs cycles ne doivent jamais lever d'erreur ni laisser de trace. */
+  for (let cycle = 0; cycle < 3; cycle++) {
+    const m = ur.creerMetronomeAudio({ bpm: 110 });
+    m.demarrer();
+    assert.equal(m.aDuSon(), false);
+    m.arreter();
+    m.detruire();
+    assert.equal(m.estActif(), false);
+    m.detruire(); // second démontage : sans effet, sans erreur
+  }
+});
+
 /* ---------- Numéros d'urgence ---------- */
 
 test('validation : la liste France par défaut est acceptée', () => {

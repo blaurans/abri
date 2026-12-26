@@ -291,14 +291,19 @@
 
 /* ---------- Impression ---------- */
 
+/* Les couleurs en dur ci-dessous sont une exception assumée : à l'impression,
+   la carte d'urgence doit rester noir sur blanc même si le thème change après
+   l'ouverture de la boîte de dialogue. css/print.css force déjà le thème
+   clair à l'impression (variables --text #111, --surface #fff) ; on réutilise
+   ces variables pour rester cohérent avec le reste de l'application. */
 @media print {
   .urgences-carte-imprimable {
-    border-color: #000;
-    background: #fff;
-    color: #000;
+    border-color: var(--line-strong);
+    background: var(--surface);
+    color: var(--text);
   }
 
   .urgence-carte-numero {
-    color: #000;
+    color: var(--text);
   }
 }
