@@ -1,1 +1,119 @@
-/* Abri — styles de l'inventaire des réserves (volet « Réserve »). */
+/* ==========================================================================
+   Abri — styles de l'inventaire des réserves (volet « Réserve »).
+   Préfixe .stock- ; couleurs uniquement via les variables de tokens.css,
+   pour rester lisible en thème sombre et clair. Mobile d'abord (390 px).
+   ========================================================================== */
+
+/* Compteurs en tête : 2 × 2 sur mobile, 4 en colonne au-delà. */
+.stock-compteurs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (min-width: 640px) {
+  .stock-compteurs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stock-compteurs .stat {
+  padding: 0.7rem 0.9rem;
+}
+
+.stock-compteurs .stat-value {
+  font-size: 1.35rem;
+}
+
+/* Teinte des cartes de compteur selon l'alerte. */
+.stock-stat-danger {
+  border-color: var(--danger);
+  background: var(--danger-soft, var(--surface-2));
+}
+
+.stock-stat-danger .stat-value {
+  color: var(--danger);
+}
+
+.stock-stat-warn {
+  border-color: var(--warn);
+}
+
+.stock-stat-warn .stat-value {
+  color: var(--warn);
+}
+
+/* Liste « À consommer en priorité ». */
+.stock-priorite {
+  border-color: var(--warn);
+}
+
+/* ---------- Table de l'inventaire ---------- */
+
+.stock-table th,
+.stock-table td {
+  vertical-align: top;
+}
+
+.stock-table .stock-nom {
+  font-weight: 600;
+}
+
+.stock-table .stock-delete {
+  color: var(--danger);
+}
+
+.stock-table .icon-btn {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+/* Colonnes optionnelles masquées sur très petit écran. */
+@media (max-width: 560px) {
+  .stock-col-cat,
+  .stock-col-empl {
+    display: none;
+  }
+}
+
+/* Formulaire d'édition en ligne : aéré, plein largeur. */
+.stock-edit {
+  padding: 0.75rem 0;
+}
+
+.stock-edit .field {
+  margin-bottom: 0;
+}
+
+.field-row-end {
+  align-items: end;
+  grid-column: 1 / -1;
+}
+
+/* ---------- Formulaire d'ajout ---------- */
+
+.stock-form .form-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+/* ---------- Recherche et filtres ---------- */
+
+.stock-search {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 320px;
+}
+
+/* ---------- Impression ---------- */
+
+.stock-print-head {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+@media print {
+  .stock-table .stock-col-actions {
+    display: none;
+  }
+}
