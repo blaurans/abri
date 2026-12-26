@@ -268,7 +268,7 @@
         text: 'Privilégiez toujours une eau courante en amont des habitations, des élevages et des rejets visibles. Une eau limpide n’est pas pour autant potable.',
         bullets: [
           'Source ou ruisseau : prélevez en amont, dans un récipient propre, sans remuer le fond.',
-          'Puits : vérifiez qu’il est couvert, sans Cadavre d’animal ni déchet à proximité ; un puits non contrôlé reste une eau non potable.',
+          'Puits : vérifiez qu’il est couvert, sans cadavre d’animal ni déchet à proximité ; un puits non contrôlé reste une eau non potable.',
           'Mare ou eau stagnante : à éviter absolument pour la boisson, même après filtration, car elle concentre microbes et polluants.',
           'Eau de mer : ne la buvez jamais telle quelle, elle aggrave la déshydratation. Seule une distillation ou un dessalement adapté peut la rendre potable.'
         ]
@@ -338,7 +338,7 @@
         steps: [
           { title: 'Sécher', text: 'Coupez en lamelles fines des fruits, des légumes, des herbes ou de la viande maigre. Faites sécher à l’air sec et ventilé, au soleil abrité ou au four très doux, jusqu’à ce que les morceaux soient cassants. Stockez dans un bocal hermétique, à l’abri de la lumière.' },
           { title: 'Saler', text: 'Le sel doit pénétrer au cœur de l’aliment. Utilisez des recettes éprouvées, des récipients propres et un endroit frais. Pour les jambons, poissons salés ou viandes, ne modifiez pas les doses de sel et de nitrites : un défaut de salaison peut favoriser le botulisme.' },
-          { title: 'Fermenter', text: 'Pour les légumes lacto-fermentés, utilisez des bocaux propres, des légumes frais et une saumure salée à environ 2 à 3 % du poids des légumes. Les légumes doivent rester immergés. Laissez fermenter à température modérée, en dégageant les gaz si besoin. En cas de moisissure épaisse, d’odeur putride ou de bouillonnement anormal, jetez le contenu.' }
+          { title: 'Fermenter', text: 'Pour les légumes lacto-fermentés, utilisez des bocaux propres, des légumes frais et une saumure salée à 2 à 3 % du poids total (légumes + eau). Les légumes doivent rester immergés. Laissez fermenter à température modérée, en dégageant les gaz si besoin. En cas de moisissure épaisse, d’odeur putride ou de bouillonnement anormal, jetez le contenu.' }
         ],
         callout: {
           tone: 'warn',
@@ -471,7 +471,7 @@
     minutes: 6,
     keywords: ['cuisiner', 'réchaud', 'monoxyde', 'carbone', 'feu', 'gaz', 'combustible', 'camping'],
     keyPoints: [
-      'Cuisinez à l’extérieur ou dans une pièce très ventilée avec un réchaud adapté, jamais avec un appareil non prévu pour la cuisson.',
+      'Cuisinez à l’extérieur avec un réchaud de camping ; à l’intérieur, uniquement un appareil raccordé, entretenu et dans une pièce ventilée, jamais un appareil non prévu pour la cuisson.',
       'Le monoxyde de carbone est invisible et inodore : il tue dans un espace clos, y compris un garage ou une cave.',
       'Préparez des repas qui demandent peu de combustible : trempage, une seule ébullition, plats prêts à manger.',
       'Éloignez flammes, enfants et animaux et gardez toujours un moyen d’extinction à portée de main.'
@@ -483,8 +483,8 @@
         table: {
           head: ['Mode', 'Où l’utiliser', 'Points de vigilance'],
           rows: [
-            ['Réchaud à gaz butane ou propane', 'Extérieur ou pièce très ventilée', 'Bouteille stable, détendeur adapté, jamais dans une pièce close ni près d’un rideau.'],
-            ['Réchaud à alcool', 'Extérieur de préférence', 'Flamme peu visible : laissez refroidir avant de recharger.'],
+            ['Réchaud à gaz butane ou propane', 'Extérieur uniquement (jamais dans un logement, même ventilé)', 'Bouteille stable, détendeur adapté, jamais près d’un rideau ni dans une pièce close.'],
+            ['Réchaud à alcool', 'Extérieur uniquement', 'Flamme peu visible : laissez refroidir avant de recharger.'],
             ['Poêle ou cuisinière à bois raccordée', 'Logement avec conduit entretenu', 'Vérifiez le tirage et le ramonage ; aérez ; jamais d’appareil détourné.'],
             ['Barbecue ou brasero', 'Extérieur uniquement', 'Jamais dans un logement, un garage, une cave ou une tente.']
           ]
