@@ -1,1 +1,84 @@
-/* Abri — styles de l'outil Rations (volet « Outil Rations & réserves »). */
+/* ==========================================================================
+   Abri — styles de l'outil Rations (volet « Outil Rations & réserves »).
+   Préfixe .rations- ; couleurs uniquement via les variables de tokens.css,
+   pour rester lisible en thème sombre et clair. Mobile d'abord (390 px).
+   ========================================================================== */
+
+/* Résumé résultat : trois stats empilées sur mobile, côte à côte au-delà. */
+.rations-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .rations-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rations-stats .stat {
+  padding: 0.75rem 0.9rem;
+}
+
+.rations-stats .stat-value {
+  font-size: 1.25rem;
+}
+
+/* Colonne résultat du calculateur : lisible et imprimable. */
+.rations-resultat {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .grid-side > .rations-resultat {
+    margin-top: 1rem;
+  }
+}
+
+/* Rangées d'âge des enfants. */
+.rations-ages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.rations-age-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rations-age-input {
+  max-width: 9rem;
+}
+
+.rations-age-input input {
+  min-height: 40px;
+}
+
+/* Tables : défilement horizontal sur petit écran, sans casser la mise en page. */
+.rations-section-table,
+.table-wrap table {
+  font-variant-numeric: tabular-nums;
+}
+
+.table-wrap table th {
+  text-align: left;
+}
+
+.table-wrap table tfoot td {
+  font-weight: 600;
+}
+
+/* Impression : masquer les contrôles (géré par .no-print), garder les cartes
+   et tableaux lisibles sur papier. */
+@media print {
+  .rations-stats .stat {
+    border: 1px solid var(--line);
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+}
