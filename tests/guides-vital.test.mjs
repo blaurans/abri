@@ -156,7 +156,9 @@ test('chaque fiche respecte le contrat de contenu et de sécurité', () => {
 
     assert.ok(Array.isArray(sheet.related) && sheet.related.length >= 1, `${label} : fiches liées absentes`);
     for (const rel of sheet.related) {
-      assert.ok(sheetIds.has(rel), `${label} : fiche liée inconnue « ${rel} »`);
+      // « premiers-gestes » est enregistré par le volet data-contexte.js (même dépôt)
+      const known = sheetIds.has(rel) || rel === 'premiers-gestes';
+      assert.ok(known, `${label} : fiche liée inconnue « ${rel} »`);
     }
   }
 });
@@ -221,21 +223,13 @@ test('l’index de recherche global retrouve des fiches clés', () => {
   assert.ok(Abri.search.query('3114').some((e) => e.route === '#/fiches/sante-mentale-entraide'));
 });
 
-test('le lien vers Premiers gestes est conditionnel à la présence de la fiche du volet 2', () => {
+test('les fiches renvoient directement vers Premiers gestes (fiche du volet 2)', () => {
+  // La fiche « premiers-gestes » est enregistrée par data-contexte.js (même
+  // dépôt, chargé par index.html) : elle est citée directement dans « related ».
+  // La visionneuse masque les ids inconnus si le voisin n’est pas chargé.
   const citing = ['se-proteger-du-froid', 'se-rafraichir', 'trousse-de-secours', 'sante-mentale-entraide'];
   for (const id of citing) {
     const sheet = Abri.guides.getSheet(id);
-    assert.ok(!sheet.related.includes('premiers-gestes'), `${id} ne doit pas afficher de lien mort`);
-  }
-  assert.equal(Abri.guides.registerSheet({
-    id: 'premiers-gestes',
-    category: 'eau',
-    title: 'Premiers gestes d’urgence',
-    summary: 'Alerter, protéger et transmettre aux secours.',
-    sections: [{ heading: 'Alerter', text: 'Appelez le 15 ou le 112.' }]
-  }), true);
-  for (const id of citing) {
-    const sheet = Abri.guides.getSheet(id);
-    assert.ok(sheet.related.includes('premiers-gestes'), `${id} doit renvoyer vers premiers-gestes une fois la fiche présente`);
+    assert.ok(sheet.related.includes('premiers-gestes'), `${id} doit citer premiers-gestes`);
   }
 });

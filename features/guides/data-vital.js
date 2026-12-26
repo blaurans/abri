@@ -47,30 +47,16 @@
     order: 50
   });
 
-  /* Le lien vers la fiche « premiers-gestes » (volet catastrophes & société)
-     n’apparaît que lorsque cette fiche est enregistrée : la visionneuse masque
-     de toute façon les liens inconnus, et l’on évite ainsi un lien mort. */
-  function fiche(sheet) {
-    const ids = Array.isArray(sheet.related) ? sheet.related.slice() : [];
-    Object.defineProperty(sheet, 'related', {
-      enumerable: true,
-      configurable: true,
-      get: function () {
-        const guides = Abri.guides;
-        if (!guides || typeof guides.getSheet !== 'function') return ids.slice();
-        return ids.filter(function (id) {
-          return id !== 'premiers-gestes' || !!guides.getSheet(id);
-        });
-      }
-    });
-    return sheet;
-  }
+  /* La fiche liée « premiers-gestes » est enregistrée par le volet
+     catastrophes & société (features/guides/data-contexte.js, même dépôt).
+     La visionneuse masque les ids inconnus et scripts/check.mjs vérifie les
+     liens croisés : on cite donc directement l’id, sans filtre conditionnel. */
 
   /* ======================================================================
      EAU
      ====================================================================== */
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'purifier-eau',
     category: 'eau',
     title: 'Purifier l’eau',
@@ -159,9 +145,9 @@
       'Agence nationale de sécurité sanitaire de l’alimentation, de l’environnement et du travail (ANSES) — Avis sur les procédés de désinfection de l’eau en situation d’urgence (2015)'
     ],
     related: ['stocker-eau', 'trouver-eau']
-  }));
+  });
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'stocker-eau',
     category: 'eau',
     title: 'Stocker l’eau',
@@ -236,9 +222,9 @@
       'Sécurité civile — Kit d’urgence 72 h'
     ],
     related: ['purifier-eau', 'trouver-eau', 'reserves-alimentaires']
-  }));
+  });
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'trouver-eau',
     category: 'eau',
     title: 'Trouver de l’eau',
@@ -300,13 +286,13 @@
       'Organisation mondiale de la santé — Directives relatives à la qualité de l’eau de boisson (4e édition, 2022)'
     ],
     related: ['purifier-eau', 'stocker-eau']
-  }));
+  });
 
   /* ======================================================================
      NOURRITURE
      ====================================================================== */
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'conserver-aliments',
     category: 'nourriture',
     title: 'Conserver les aliments',
@@ -381,9 +367,9 @@
       'Ministère de l’Agriculture et de la Souveraineté alimentaire — Cuisine à domicile : les bons gestes d’hygiène'
     ],
     related: ['reserves-alimentaires', 'cuisiner-sans-energie']
-  }));
+  });
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'reserves-alimentaires',
     category: 'nourriture',
     title: 'Constituer des réserves alimentaires',
@@ -460,9 +446,9 @@
       'Direction générale de la concurrence, de la consommation et de la répression des fraudes (DGCCRF) — Dates limites de consommation et dates de durabilité minimale'
     ],
     related: ['conserver-aliments', 'stocker-eau', 'cuisiner-sans-energie', 'trousse-de-secours']
-  }));
+  });
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'cuisiner-sans-energie',
     category: 'nourriture',
     title: 'Cuisiner sans énergie',
@@ -540,13 +526,13 @@
       'Institut national de recherche et de sécurité (INRS) — Monoxyde de carbone, fiche toxicologique n° 47 (2021)'
     ],
     related: ['faire-du-feu', 'conserver-aliments', 'economiser-energie']
-  }));
+  });
 
   /* ======================================================================
      FEU & ÉNERGIE
      ====================================================================== */
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'faire-du-feu',
     category: 'feu',
     title: 'Faire du feu en sécurité',
@@ -624,9 +610,9 @@
       'Santé publique France — Feux de forêt et santé des populations (2026)'
     ],
     related: ['cuisiner-sans-energie', 'se-proteger-du-froid', 'economiser-energie']
-  }));
+  });
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'economiser-energie',
     category: 'feu',
     title: 'Économiser l’énergie',
@@ -700,13 +686,13 @@
       'Ministère de la Santé — Intoxications par le monoxyde de carbone : adopter les bons gestes (2026)'
     ],
     related: ['faire-du-feu', 'cuisiner-sans-energie', 'abri-urgence']
-  }));
+  });
 
   /* ======================================================================
      ABRI & CHALEUR
      ====================================================================== */
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'se-proteger-du-froid',
     category: 'abri',
     title: 'Se protéger du froid',
@@ -789,9 +775,9 @@
       'Sécurité civile — Intoxication au monoxyde de carbone'
     ],
     related: ['se-rafraichir', 'abri-urgence', 'premiers-gestes']
-  }));
+  });
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'se-rafraichir',
     category: 'abri',
     title: 'Se protéger de la chaleur',
@@ -867,9 +853,9 @@
       'Ministère de l’Intérieur — Vigilance canicule et fortes chaleurs : adoptez les bons réflexes'
     ],
     related: ['se-proteger-du-froid', 'purifier-eau', 'premiers-gestes']
-  }));
+  });
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'abri-urgence',
     category: 'abri',
     title: 'Organiser l’abri familial en cas d’urgence',
@@ -947,13 +933,13 @@
       'Secrétariat général de la défense et de la sécurité nationale (SGDSN) — Tous responsables face aux risques (2025)'
     ],
     related: ['se-proteger-du-froid', 'se-rafraichir', 'conserver-aliments', 'trousse-de-secours']
-  }));
+  });
 
   /* ======================================================================
      HYGIÈNE & SANTÉ
      ====================================================================== */
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'hygiene-sans-eau-courante',
     category: 'hygiene',
     title: 'Hygiène sans eau courante',
@@ -1032,9 +1018,9 @@
       'Légifrance — Arrêté du 7 septembre 2009, article 17, prescriptions techniques relatives aux toilettes sèches'
     ],
     related: ['purifier-eau', 'stocker-eau', 'trousse-de-secours']
-  }));
+  });
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'trousse-de-secours',
     category: 'hygiene',
     title: 'Préparer une trousse de secours',
@@ -1111,9 +1097,9 @@
       'Agence régionale de santé Normandie — Que doit contenir ma trousse à pharmacie familiale ? (2024)'
     ],
     related: ['premiers-gestes', 'hygiene-sans-eau-courante', 'sante-mentale-entraide']
-  }));
+  });
 
-  Abri.guides.registerSheet(fiche({
+  Abri.guides.registerSheet({
     id: 'sante-mentale-entraide',
     category: 'hygiene',
     title: 'Santé mentale et entraide',
@@ -1193,5 +1179,5 @@
       'Ministère de la Santé — 3114, numéro national de prévention du suicide'
     ],
     related: ['trousse-de-secours', 'abri-urgence', 'premiers-gestes']
-  }));
+  });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
