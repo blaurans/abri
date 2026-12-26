@@ -1,1 +1,93 @@
-/* Abri — styles de la vue Réglages (volet « Réglages & données »). */
+/* Abri — styles de la vue Réglages (volet « Réglages & données »).
+   Classes préfixées « reglages- », couleurs via variables CSS uniquement. */
+
+.reglages-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.reglages-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.reglages-row-label {
+  font-size: 0.85rem;
+}
+
+.reglages-row-value {
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+/* Boutons de thème */
+.reglages-theme-chip {
+  min-height: 40px;
+}
+
+/* Choix de fichier : rendu discret du libellé, champ réel accessible. */
+.reglages-file-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.reglages-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.reglages-file:focus-visible + *,
+.reglages-file-label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* État PWA */
+.reglages-pwa-state {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Zone danger (tout effacer) */
+.reglages-danger {
+  border-color: var(--danger);
+}
+
+.reglages-confirm .field input {
+  max-width: 16rem;
+}
+
+/* Impression : les contrôles et confirmations sont masqués (no-print),
+   on garde les états textuels lisibles. */
+@media print {
+  .reglages-file-label,
+  .reglages-confirm {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .reglages-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .reglages-row-value {
+    text-align: left;
+  }
+}
