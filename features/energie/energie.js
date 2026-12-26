@@ -103,6 +103,14 @@
     return Number(brut);
   }
 
+  /* Champ facultatif d'un calcul : toute valeur non finie (champ vide, saisie
+     aberrante) devient null, jamais NaN — les points d'appel du calcul ne
+     doivent jamais recevoir NaN sur un champ facultatif. */
+  function valeurOuNull(input) {
+    const n = lireNombre(input);
+    return Number.isFinite(n) ? n : null;
+  }
+
   function formater(valeur, decimales) {
     const n = Number(valeur);
     if (!Number.isFinite(n)) return '—';
@@ -384,7 +392,9 @@
         tensionV: lireNombre(tensionInput),
         capaciteAh: lireNombre(capaciteInput),
         type: au.personnalise ? null : typeSelect.value,
-        profondeurUtilePct: au.personnalise ? lireNombre(profondeurInput) : null,
+        // Champ facultatif : valeur non finie → null (jamais NaN) ; avec « personnalise »
+        // coché et le champ vide, calc retombe sur le type sélectionné.
+        profondeurUtilePct: au.personnalise ? valeurOuNull(profondeurInput) : null,
         sortie230V: sortie230Input.checked,
         consommationWhJour: lireNombre(consommationInput)
       });
@@ -524,12 +534,13 @@
 
     function maj() {
       ui.clear(resultat);
+      const rendPct = valeurOuNull(rendementInput);
       const res = calc.solaire({
         puissanceCreteWc: lireNombre(wcInput),
         heuresPleinSoleil: lireNombre(hpsInput),
-        rendement: lireNombre(rendementInput) / 100,
+        rendement: rendPct == null ? null : rendPct / 100,
         consommationWhJour: lireNombre(consommationInput),
-        capaciteUtileWh: lireNombre(capaciteInput)
+        capaciteUtileWh: valeurOuNull(capaciteInput)
       });
       if (!res.ok) {
         resultat.appendChild(ui.callout({ tone: 'warn', title: 'Calcul impossible', text: res.error }));

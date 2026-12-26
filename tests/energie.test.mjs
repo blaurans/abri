@@ -274,6 +274,31 @@ test('solaire : entrées invalides refusées', () => {
   assert.equal(calc.solaire({ ...base, capaciteUtileWh: 'abc' }).ok, false);
 });
 
+test('solaire : champs facultatifs absents/null/vides = non fournis (rendement 0,75, pas de recharge)', () => {
+  const base = { puissanceCreteWc: 100, heuresPleinSoleil: 2, consommationWhJour: 150 };
+  // champ absent, null, undefined et chaîne vide : tous traités comme « non fourni ».
+  const variantes = [undefined, null, ''];
+  variantes.forEach(function (capacite) {
+    const res = calc.solaire({ ...base, capaciteUtileWh: capacite });
+    assert.equal(res.ok, true);
+    assert.equal(res.rendement, 0.75); // rendement par défaut
+    assert.equal(res.productionWhJour, 150);
+    assert.equal(res.capaciteUtileWh, 0);
+    assert.equal(res.heuresRecharge, null); // pas de recharge calculée
+    assert.equal(res.joursRecharge, null);
+  });
+  // Idem pour le rendement : champ absent, null ou '' retombent sur le défaut 0,75.
+  assert.equal(calc.solaire(base).rendement, 0.75);
+  assert.equal(calc.solaire({ ...base, rendement: null }).rendement, 0.75);
+  assert.equal(calc.solaire({ ...base, rendement: '' }).rendement, 0.75);
+});
+
+test('solaire : NaN sur un champ facultatif est refusé (la vue mappe vers null, jamais NaN)', () => {
+  const base = { puissanceCreteWc: 100, heuresPleinSoleil: 2, consommationWhJour: 150 };
+  assert.equal(calc.solaire({ ...base, capaciteUtileWh: NaN }).ok, false);
+  assert.equal(calc.solaire({ ...base, rendement: NaN }).ok, false);
+});
+
 /* ---------- Utilitaires et module ---------- */
 
 test('normaliserTypeBatterie : formes attendues, inconnu refusé', () => {

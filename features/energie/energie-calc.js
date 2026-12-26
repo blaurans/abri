@@ -301,6 +301,12 @@
   /**
    * Production et recharge d'un panneau (ou assembly) solaire.
    * { puissanceCreteWc, heuresPleinSoleil, rendement, consommationWhJour, capaciteUtileWh }
+   *
+   * Champ facultatif (capaciteUtileWh, rendement) : null, undefined ou chaîne
+   * vide = « non fourni » → valeur par défaut (rendement 0,75) ou pas de
+   * recharge calculée (capacité). En revanche NaN, 'abc' ou une valeur négative
+   * sont des saisies invalides et font échouer le calcul : la vue mappe ses
+   * champs vides vers null, jamais vers NaN.
    */
   function solaire(params) {
     const p = params && typeof params === 'object' && !Array.isArray(params) ? params : {};
