@@ -178,3 +178,19 @@ test('reglages.js se charge même sans Abri défini (pas d’effet de bord)', ()
   vm.runInContext(read('features/reglages/reglages.js'), sandbox, { filename: 'reglages.js' });
   assert.equal(vm.runInContext('typeof Abri', sandbox), 'undefined');
 });
+
+/* ------------------------------------------------------------------ */
+/* Non-régression : remise à zéro de l’input après import (this ≠ input) */
+/* ------------------------------------------------------------------ */
+
+test('import : la remise à vide vise champFichier, jamais « this » dans les handlers FileReader', () => {
+  const src = read('features/reglages/reglages.js');
+  // Dans lecteur.onload / lecteur.onerror, « this » désigne le FileReader,
+  // pas l’input : la remise à zéro doit référencer la constante champFichier.
+  const readerBlock = src.slice(src.indexOf('lecteur.onload'), src.indexOf('lecteur.readAsText'));
+  assert.ok(readerBlock.includes('champFichier'), 'bloc FileReader trouvé');
+  assert.equal((readerBlock.match(/champFichier\.value = '';/g) || []).length, 4,
+    'les 4 remise à zéro (JSON invalide, validation KO, après confirm, onerror)');
+  assert.ok(!readerBlock.includes('this.value'),
+    'aucun « this.value » dans les handlers FileReader (ciblerait le FileReader)');
+});

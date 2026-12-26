@@ -252,14 +252,14 @@
         lecteur.onload = function () {
           let payload = null;
           try { payload = JSON.parse(String(lecteur.result)); }
-          catch (e) { afficherErreurImport('Le fichier n’est pas du JSON valide.'); this.value = ''; return; }
+          catch (e) { afficherErreurImport('Le fichier n’est pas du JSON valide.'); champFichier.value = ''; return; }
           const verif = validerSauvegarde(payload);
-          if (!verif.ok) { afficherErreurImport(verif.erreur); this.value = ''; return; }
+          if (!verif.ok) { afficherErreurImport(verif.erreur); champFichier.value = ''; return; }
           const ok = root.confirm
             ? root.confirm('Remplacer toutes les données actuelles par cette sauvegarde (' +
               verif.imported + ' élément' + (verif.imported > 1 ? 's' : '') + ') ? Cette action est définitive.')
             : true;
-          this.value = '';
+          champFichier.value = '';
           if (!ok) return;
           try {
             const res = Abri.store.importAll(payload);
@@ -274,7 +274,7 @@
         };
         lecteur.onerror = function () {
           afficherErreurImport('Le fichier n’a pas pu être lu.');
-          this.value = '';
+          champFichier.value = '';
         };
         lecteur.readAsText(fichier);
       }
