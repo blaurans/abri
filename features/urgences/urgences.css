@@ -1,1 +1,309 @@
-/* Abri — styles de la vue Urgences (volet « Urgences »). */
+/* ==========================================================================
+   Abri — styles de la vue Urgences (volet « Urgences »).
+   Préfixe .urgences- / .urgence- ; couleurs uniquement via les variables.
+   ========================================================================== */
+
+.urgences-vue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2, 1rem);
+}
+
+/* ---------- Cartes ---------- */
+
+.urgences-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.urgences-carte-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.urgences-titre {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin: 0 0 0.15rem;
+}
+
+.urgences-sous-titre {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ---------- Numéros d'urgence ---------- */
+
+.urgences-numeros {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.urgence-numero-ligne {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  align-items: end;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 10px);
+  background: var(--surface-2);
+}
+
+@media (min-width: 560px) {
+  .urgence-numero-ligne {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 220px) auto;
+  }
+}
+
+.urgence-numero-ligne .field {
+  margin: 0;
+}
+
+.urgence-numero-ligne .input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.urgence-numero-ligne .input-group input {
+  flex: 1;
+  min-width: 0;
+}
+
+.urgences-erreur {
+  color: var(--danger);
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+
+.urgences-erreur:not(:empty) {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius, 10px);
+  background: var(--danger-soft);
+}
+
+/* ---------- Carte d'urgence imprimable ---------- */
+
+.urgence-carte-imprimable {
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius, 10px);
+  padding: 1rem;
+  background: var(--surface);
+}
+
+.urgence-carte-titre {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+  text-align: center;
+}
+
+.urgence-carte-numeros {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.urgence-carte-ligne {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-bottom: 1px dotted var(--line);
+  padding-bottom: 0.3rem;
+}
+
+.urgence-carte-numero {
+  font-family: var(--font-mono, monospace);
+  font-size: 1.15rem;
+  font-weight: 700;
+  min-width: 6.5rem;
+  color: var(--danger);
+}
+
+.urgence-carte-label {
+  color: var(--text-soft);
+}
+
+.urgence-carte-champs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.urgence-champ {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.urgence-champ-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.urgence-champ-trait {
+  flex: 1;
+  border-bottom: 1px solid var(--line-strong);
+  min-width: 3rem;
+}
+
+/* ---------- Métronome RCP ---------- */
+
+.urgences-metro-zone {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 10px);
+  background: var(--surface-2);
+}
+
+.urgences-pulse {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface-3);
+  border: 3px solid var(--line-strong);
+  transition: none;
+}
+
+.urgences-pulse.is-active {
+  animation: urgence-pulse 0.5s ease-out;
+}
+
+@keyframes urgence-pulse {
+  0% {
+    background: var(--danger);
+    border-color: var(--danger);
+    transform: scale(1.15);
+  }
+  100% {
+    background: var(--surface-3);
+    border-color: var(--line-strong);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .urgences-pulse.is-active {
+    animation: none;
+    background: var(--danger);
+  }
+}
+
+.urgences-metro-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.urgences-metro-etat {
+  font-weight: 600;
+}
+
+.urgences-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.urgences-volume input[type='range'] {
+  width: 120px;
+  accent-color: var(--accent);
+}
+
+/* ---------- Protocoles ---------- */
+
+.urgences-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.urgences-protocoles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.urgences-protocole {
+  padding: 0;
+}
+
+.urgences-protocole > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+}
+
+.urgences-protocole > summary::-webkit-details-marker {
+  display: none;
+}
+
+.urgences-protocole > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--radius, 10px);
+}
+
+.urgences-protocole-titre {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.urgences-protocole-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.urgences-protocole[open] .urgences-protocole-chevron {
+  transform: rotate(90deg);
+}
+
+.urgences-protocole > div {
+  padding: 0 1rem 1rem;
+}
+
+.urgences-protocole-quand {
+  margin: 0 0 0.75rem;
+}
+
+.urgences-protocole .callout {
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Impression ---------- */
+
+/* Les couleurs en dur ci-dessous sont une exception assumée : à l'impression,
+   la carte d'urgence doit rester noir sur blanc même si le thème change après
+   l'ouverture de la boîte de dialogue. css/print.css force déjà le thème
+   clair à l'impression (variables --text #111, --surface #fff) ; on réutilise
+   ces variables pour rester cohérent avec le reste de l'application. */
+@media print {
+  .urgences-carte-imprimable {
+    border-color: var(--line-strong);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .urgence-carte-numero {
+    color: var(--text);
+  }
+}
