@@ -1,1 +1,260 @@
-/* Abri — styles de l'outil Énergie (volet « Outil Énergie »). */
+/* Abri — styles de l'outil Énergie (volet « Outil Énergie »).
+   Classes préfixées .energie- ; couleurs uniquement via les variables du thème. */
+
+.energie-vue {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Onglets internes (segments accessibles) */
+.energie-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.energie-onglet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.energie-onglet:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.energie-onglet[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.energie-panneau {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.energie-pied {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.energie-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.energie-carte-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.energie-carte-head .card-icon {
+  margin-bottom: 0;
+}
+
+.energie-titre {
+  margin: 0 0 0.2rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+}
+
+.energie-carte > .energie-titre:first-child {
+  margin-top: 0;
+}
+
+.energie-sous-titre {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.energie-resultat {
+  margin-top: 1rem;
+}
+
+.energie-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.8rem;
+  margin: 0.75rem 0;
+}
+
+.energie-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--bg-soft);
+  min-width: 0;
+}
+
+.energie-stat-principal {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.energie-stat-valeur {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.energie-stat-principal .energie-stat-valeur {
+  color: var(--accent);
+}
+
+.energie-stat-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.energie-note {
+  margin: 0.55rem 0 0.2rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Liste d'appareils du bilan */
+.energie-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.energie-ligne {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.6fr) minmax(120px, 1fr) minmax(90px, 0.8fr) minmax(90px, 0.8fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.energie-ligne input,
+.energie-ligne select {
+  min-width: 0;
+}
+
+.energie-ligne input[disabled] {
+  opacity: 0.5;
+}
+
+.energie-supprimer {
+  color: var(--muted);
+}
+
+.energie-supprimer:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* Tableau du détail par appareil */
+.energie-carte .table-wrap {
+  margin: 0.6rem 0;
+}
+
+.energie-carte .table-wrap th[scope="row"] {
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.energie-carte .callout {
+  margin: 0.55rem 0 0;
+}
+
+/* Mobile : les segments occupent toute la largeur, les lignes se replient */
+@media (max-width: 560px) {
+  .energie-onglets {
+    align-self: stretch;
+  }
+
+  .energie-onglet {
+    flex: 1 1 140px;
+  }
+
+  .energie-carte-head .card-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .energie-ligne {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .energie-ligne input[type="text"] {
+    grid-column: 1 / -1;
+  }
+
+  .energie-ligne .energie-supprimer {
+    justify-self: end;
+  }
+}
+
+/* Impression : lire les résultats sans les contrôles */
+@media print {
+  .energie-vue {
+    gap: 0.8rem;
+  }
+
+  .energie-panneau {
+    gap: 0.8rem;
+  }
+
+  .energie-carte {
+    padding: 0.9rem;
+  }
+
+  .energie-carte,
+  .energie-stat,
+  .energie-note {
+    break-inside: avoid;
+  }
+
+  .energie-onglets {
+    display: none;
+  }
+}
