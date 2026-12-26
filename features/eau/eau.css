@@ -1,1 +1,266 @@
-/* Abri — styles de l'outil Eau (volet « Outils Eau & Réserves »). */
+/* Abri — styles de l'outil Eau (volet « Outils Eau & Réserves »).
+   Classes préfixées .eau- ; couleurs uniquement via les variables du thème. */
+
+.eau-vue {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Onglets internes (segments accessibles) */
+.eau-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.eau-onglet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.eau-onglet:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.eau-onglet[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.eau-panneau {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.eau-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.eau-carte-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.eau-carte-head .card-icon {
+  margin-bottom: 0;
+}
+
+.eau-titre {
+  margin: 0 0 0.2rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+}
+
+.eau-carte > .eau-titre:first-child {
+  margin-top: 0;
+}
+
+.eau-resultat {
+  margin-top: 1rem;
+}
+
+.eau-resultat-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.eau-resultat-tete .card-title {
+  margin: 0;
+}
+
+.eau-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.8rem;
+  margin: 0.75rem 0;
+}
+
+.eau-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--bg-soft);
+  min-width: 0;
+}
+
+.eau-stat-principal {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.eau-stat-valeur {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.eau-stat-principal .eau-stat-valeur {
+  color: var(--accent);
+}
+
+.eau-stat-texte {
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+}
+
+.eau-stat-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.eau-detail {
+  margin: 0.75rem 0 0.25rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.eau-source-note {
+  margin: 0.55rem 0 0;
+  line-height: 1.45;
+}
+
+.eau-avertissements .callout {
+  margin: 0.55rem 0 0;
+}
+
+.eau-avertissements .eau-titre {
+  margin-bottom: 0.4rem;
+}
+
+/* Équivalents de contenants (besoins du foyer) */
+.eau-contenants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.7rem;
+  margin: 0.9rem 0;
+}
+
+.eau-contenant {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  min-width: 0;
+}
+
+.eau-contenant-valeur {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.eau-contenant-label {
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.eau-contenant-note {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* Tableau des rappels */
+.eau-carte .table-wrap {
+  margin: 0.6rem 0;
+}
+
+.eau-carte .table-wrap th[scope="row"] {
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* Mobile : les segments occupent toute la largeur */
+@media (max-width: 560px) {
+  .eau-onglets {
+    align-self: stretch;
+  }
+
+  .eau-onglet {
+    flex: 1 1 140px;
+  }
+
+  .eau-carte-head .card-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Impression : lire les résultats sans les contrôles */
+@media print {
+  .eau-vue {
+    gap: 0.8rem;
+  }
+
+  .eau-panneau {
+    gap: 0.8rem;
+  }
+
+  .eau-carte {
+    padding: 0.9rem;
+  }
+
+  .eau-carte,
+  .eau-stat,
+  .eau-contenant,
+  .eau-detail {
+    break-inside: avoid;
+  }
+
+  .eau-onglets {
+    display: none;
+  }
+}
